@@ -20,6 +20,30 @@ lessons. These include, Algebra, English, Government, and Science.">
 <div id="navbar-container"></div>
 
 
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    fetch("/navbar.html")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Navbar failed to load: ${response.status}`);
+        }
+
+        return response.text();
+      })
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+
+        if (typeof initNavbarDropdown === "function") {
+          initNavbarDropdown();
+        }
+      })
+      .catch(error => {
+        console.error("Navbar failed to load:", error);
+      });
+  });
+</script>
+
+
 <script src="/script.js"></script>
 
 <script src="/panickey.js"></script>
