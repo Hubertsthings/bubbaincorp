@@ -317,7 +317,7 @@ swords: { url: "PC/sword.html", text: "sw0rds f1ghting " },
 "uzg": { url: "PC/uzg.html", text: "i think thats what it stands for" },
 "manwin": { url: "PC/manwin.html", text: "dont let him touch you" },
 "bt4": { url: "", text: "grand theft auto 6" },
-
+"fur": { url: "", text: "such a bad fur day" },
 
 
 
