@@ -394,7 +394,7 @@ ches: { url: "ARC/chesss.html", text: "HE SACRIFICES. THE ROOK" },
 mches: { url: "ARC/mchess.html", text: "HE SACRIFICES. THE ROOK pt2" },
 geode: { url: "ARC/geode.html", text: "geo dash port" },
 piz: { url: "ARC/piz.html", text: "pizza in a tower" },
-
+kart: { url: "ARC/cartfighter.html", text: "kart fighter" },
 
 
 
