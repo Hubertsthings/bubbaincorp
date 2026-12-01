@@ -396,7 +396,7 @@ geode: { url: "ARC/geode.html", text: "geo dash port" },
 piz: { url: "ARC/piz.html", text: "pizza in a tower" },
 kart: { url: "ARC/cartfighter.html", text: "kart fighter" },
 leaf: { url: "ARC/leaf.html", text: "leaf blower" },
-
+kim: { url: "ARC/kimunplz.html", text: "time to puzzle" }
 
 
 
