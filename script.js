@@ -316,9 +316,10 @@ swords: { url: "PC/sword.html", text: "sw0rds f1ghting " },
 "scm": { url: "PC/scm.html", text: "scrap metal (drive simu)" },
 "uzg": { url: "PC/uzg.html", text: "i think thats what it stands for" },
 "manwin": { url: "PC/manwin.html", text: "dont let him touch you" },
-"bt4": { url: "", text: "grand theft auto 6" },
-"fur": { url: "", text: "such a bad fur day" },
-
+"bt9": { url: "PC/gtavc.html", text: "tommy" },
+"fur": { url: "PC/furday.html", text: "Conkers bad fur day" },
+"mcsm": { url: "PC/mcsm.html", text: "story" },
+"terr": { url: "PC/terr.html", text: "yes" },
 
 
 
