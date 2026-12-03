@@ -317,7 +317,7 @@ swords: { url: "PC/sword.html", text: "sw0rds f1ghting " },
 "uzg": { url: "PC/uzg.html", text: "i think thats what it stands for" },
 "manwin": { url: "PC/manwin.html", text: "dont let him touch you" },
 "bt4": { url: "", text: "grand theft auto 6" },
-
+"fur": { url: "", text: "such a bad fur day" },
 
 
 
@@ -394,9 +394,9 @@ ches: { url: "ARC/chesss.html", text: "HE SACRIFICES. THE ROOK" },
 mches: { url: "ARC/mchess.html", text: "HE SACRIFICES. THE ROOK pt2" },
 geode: { url: "ARC/geode.html", text: "geo dash port" },
 piz: { url: "ARC/piz.html", text: "pizza in a tower" },
-
-
-
+kart: { url: "ARC/cartfighter.html", text: "kart fighter" },
+leaf: { url: "ARC/leaf.html", text: "leaf blower" },
+kim: { url: "ARC/kimunplz.html", text: "time to puzzle" },
 
 
 
