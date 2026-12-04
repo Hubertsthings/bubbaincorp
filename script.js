@@ -320,7 +320,7 @@ swords: { url: "PC/sword.html", text: "sw0rds f1ghting " },
 "fur": { url: "PC/furday.html", text: "Conkers bad fur day" },
 "mcsm": { url: "PC/mcsm.html", text: "story" },
 "terr": { url: "PC/terr.html", text: "yes" },
-
+"happyw": { url: "PC/happyw.html", text: "be happy on wheels" },
 
 
     // Arcade buttons
@@ -398,7 +398,7 @@ piz: { url: "ARC/piz.html", text: "pizza in a tower" },
 kart: { url: "ARC/cartfighter.html", text: "kart fighter" },
 leaf: { url: "ARC/leaf.html", text: "leaf blower" },
 kim: { url: "ARC/kimunplz.html", text: "time to puzzle" },
-
+ches1: { url: "ARC/ches1.html", text: "just chess. larp vs bot or larp vs larp" },
 
 
 
@@ -455,7 +455,7 @@ jup: { url: "MOBILE/jup.html", text: "johnny upgrade. little broken" },
 capc: { url: "MOBILE/capc.html", text: "you must do the captchas " },
 ftl: { url: "MOBILE/ftl.html", text: "pessi vs penaldo vs penbapi" },
 survio: { url: "MOBILE/survio.html", text: "survive the zombies" },
-
+idle: { url: "MOBILE/idlemine.html", text: "start a mining company" },
 
 
 
