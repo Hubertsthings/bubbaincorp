@@ -399,7 +399,7 @@ kart: { url: "ARC/cartfighter.html", text: "kart fighter" },
 leaf: { url: "ARC/leaf.html", text: "leaf blower" },
 kim: { url: "ARC/kimunplz.html", text: "time to puzzle" },
 ches1: { url: "ARC/ches1.html", text: "just chess. larp vs bot or larp vs larp" },
-
+cheeseer: { url: "ARC/cheeser.html", text: "time to roll the cheese" },
 
 
     // Mobile buttons
