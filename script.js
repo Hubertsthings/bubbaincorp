@@ -321,7 +321,7 @@ swords: { url: "PC/sword.html", text: "sw0rds f1ghting " },
 "mcsm": { url: "PC/mcsm.html", text: "story" },
 "terr": { url: "PC/terr.html", text: "yes" },
 "happyw": { url: "PC/happyw.html", text: "be happy on wheels" },
-
+"shapesb": { url: "PC/shapesandb.html", text: "work to that beat boi" },
 
     // Arcade buttons
     yokedsqrt: { url: "ARC/yokedsqrt.html", text: "get strong and healthy" },
