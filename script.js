@@ -324,11 +324,11 @@ function initNavbarButtons() {
  raga: { url: "PC/clr@gd0llarchers", text: "what a doll. shoot arrows at people" }, 
  end: { url: "PC/cltimetog@mbl.html", text: "las vegas pt2" }, 
  gmb: { url: "PC/end0.html", text: "paracite" }, 
-ddlc: { url: "PC/clddlc2", text: "the litature club of doki" }, 
-kid1: { url: "PC/kidgarden1", text: "kidnergarten part 1" }, 
-kid2: { url: "PC/kidgarden2", text: "kidnergarten part 2" }, 
-kid3: { url: "PC/kidgarden3", text: "kidnergarten part 3" }, 
-lol: { url: "PC/lool", text: "1v1+l0l" }, 
+ddllc: { url: "PC/ddlc.html", text: "the litature club of doki" }, 
+kid1: { url: "PC/kidgarden1.html", text: "kidnergarten part 1" }, 
+kid2: { url: "PC/kidgarden2.html", text: "kidnergarten part 2" }, 
+kid3: { url: "PC/kidgarden3.html", text: "kidnergarten part 3" }, 
+lol: { url: "PC/lool.html", text: "1v1+l0l" }, 
  fri: { url: "PC/myfri.html", text: "my fri pedr0" }, 
  mad: { url: "PC/mad.html", text: "combat but it is m@d" }, 
 jack: { url: "PC/jack.html", text: "it is time to sm1th" }, 
@@ -406,7 +406,7 @@ swords: { url: "PC/sword.html", text: "sw0rds f1ghting " },
 "mcsm": { url: "PC/mcsm.html", text: "story" },
 "terr": { url: "PC/terr.html", text: "yes" },
 "happyw": { url: "PC/happyw.html", text: "be happy on wheels" },
-
+"shapesb": { url: "PC/shapesandb.html", text: "work to that beat boi" },
 
     // Arcade buttons
     yokedsqrt: { url: "ARC/yokedsqrt.html", text: "get strong and healthy" },
@@ -484,7 +484,7 @@ kart: { url: "ARC/cartfighter.html", text: "kart fighter" },
 leaf: { url: "ARC/leaf.html", text: "leaf blower" },
 kim: { url: "ARC/kimunplz.html", text: "time to puzzle" },
 ches1: { url: "ARC/ches1.html", text: "just chess. larp vs bot or larp vs larp" },
-
+cheeseer: { url: "ARC/cheeser.html", text: "time to roll the cheese" },
 
 
     // Mobile buttons
