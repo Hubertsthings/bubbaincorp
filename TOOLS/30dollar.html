@@ -64,5 +64,70 @@ class="lesson-frame"
 allowfullscreen>
 </iframe>
 
+<button type="button" id="downloadApp">Download app</button>
+
+<script>
+  const allowedFolders = new Set(["arc", "pc", "pc2", "mobile", "apps"]);
+
+  function isAllowedFolder(url) {
+    const firstPathSegment = decodeURIComponent(url.pathname.split("/").filter(Boolean)[0] || "");
+    return allowedFolders.has(firstPathSegment.toLowerCase());
+  }
+
+  document.getElementById("downloadApp").addEventListener("click", async () => {
+    try {
+      const pageUrl = new URL(window.location.href);
+      if (!isAllowedFolder(pageUrl)) {
+        throw new Error("Download unavailable ");
+      }
+
+      const iframe = document.querySelector("iframe.lesson-frame");
+      const appPath = iframe?.getAttribute("src");
+      if (!appPath) {
+        throw new Error("Could not find the app iframe or its source URL.");
+      }
+
+      const appUrl = new URL(appPath, pageUrl);
+      if (appUrl.origin !== pageUrl.origin) {
+        throw new Error("The app must be hosted on the same site to download its source.");
+      }
+      if (!isAllowedFolder(appUrl)) {
+        throw new Error("Downloads are only allowed for apps in ARC, PC, PC2, MOBILE, or Apps.");
+      }
+
+      const templateUrl = new URL("/downloadapptemp.html", pageUrl.origin);
+      const [templateResponse, appResponse] = await Promise.all([
+        fetch(templateUrl),
+        fetch(appUrl)
+      ]);
+
+      if (!templateResponse.ok) {
+        throw new Error(`Could not load the download template (${templateResponse.status}).`);
+      }
+      if (!appResponse.ok) {
+        throw new Error(`Could not load the app source (${appResponse.status}).`);
+      }
+
+      const [template, appSource] = await Promise.all([
+        templateResponse.text(),
+        appResponse.text()
+      ]);
+      const file = new Blob([template, "\r\n\r\n", appSource], {
+        type: "text/html;charset=utf-8"
+      });
+
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(file);
+      const appName = appUrl.pathname.split("/").pop() || "app.html";
+      link.download = appName.replace(/\.html?$/i, "") + "-download.html";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    } catch (error) {
+      alert(error.message);
+    }
+  });
+</script>
 </body>
 </html> 

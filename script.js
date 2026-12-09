@@ -191,14 +191,99 @@ function openAboutBlankPage() {
 }
 
 
-function initNavbarButtons() {
-    const opt1 = document.getElementById("opt1");
-    const opt1Main = document.getElementById("opt1-main");
-    const op2 = document.getElementById("op2");
 
-    if (opt1) opt1.addEventListener("click", openAboutBlankPage);
-    if (opt1Main) opt1Main.addEventListener("click", openAboutBlankPage);
-    if (op2) op2.addEventListener("click", openABConverter);
+
+
+//// below is download system for apps
+
+/// code 1 = forbidden folder/not allowed, code 2 = cross origin, code 3 = forbidden folder in iframe 
+/// code 4 = template not found-uh oh, code 5 = app not found. code 6 = generic download error
+
+const DOWNLOAD_ALLOWED_FOLDERS = new Set(["arc", "pc", "pc2", "mobile", "apps"]);
+
+function isDownloadFolderAllowed(url) {
+  const firstFolder = decodeURIComponent(
+    url.pathname.split("/").filter(Boolean)[0] || ""
+  ).toLowerCase();
+  return DOWNLOAD_ALLOWED_FOLDERS.has(firstFolder);
+}
+
+async function downloadCurrentApp() {
+  try {
+    const pageUrl = new URL(window.location.href);
+    if (!isDownloadFolderAllowed(pageUrl)) {
+      throw new Error("Error: Download unavailable. 1");
+    }
+
+    const iframe = document.querySelector("iframe.lesson-frame");
+    const appPath = iframe?.getAttribute("src");
+    if (!appPath) {
+      throw new Error("Could not find an app iframe on this page.");
+    }
+
+    const appUrl = new URL(appPath, pageUrl);
+    if (appUrl.origin !== pageUrl.origin) {
+      throw new Error("Error: Download unavailable. 2");
+    }
+    if (!isDownloadFolderAllowed(appUrl)) {
+      throw new Error("Error: Download unavailable. 3");
+    }
+
+    const templateUrl = new URL("/downloadapptemp.html", pageUrl.origin);
+    const [templateResponse, appResponse] = await Promise.all([
+      fetch(templateUrl),
+      fetch(appUrl)
+    ]);
+
+    if (!templateResponse.ok) {
+      throw new Error(`Could not load the download template. 4 (${templateResponse.status}).`);
+    }
+    if (!appResponse.ok) {
+      throw new Error(`Could not load the app source. 5 (${appResponse.status}).`);
+    }
+
+    const [template, appSource] = await Promise.all([
+      templateResponse.text(),
+      appResponse.text()
+    ]);
+    const file = new Blob([template, "\r\n\r\n", appSource], {
+      type: "text/html;charset=utf-8"
+    });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    const appName = appUrl.pathname.split("/").pop() || "app.html";
+    link.download = appName.replace(/\.html?$/i, "") + "-download.html";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  } catch (error) {
+    alert(error instanceof Error ? error.message : "Download failed. 6");
+  }
+}
+
+
+
+
+
+
+
+
+function initNavbarButtons() {
+  const opt1 = document.getElementById("opt1");
+  const opt1Main = document.getElementById("opt1-main");
+  const op2 = document.getElementById("op2");
+  const downloadButton = document.getElementById("downloadAppButton");
+
+  if (opt1) opt1.addEventListener("click", openAboutBlankPage);
+  if (opt1Main) opt1Main.addEventListener("click", openAboutBlankPage);
+  if (op2) op2.addEventListener("click", openABConverter);
+
+  if (downloadButton && downloadButton.dataset.downloadBound !== "true") {
+    downloadButton.dataset.downloadBound = "true";
+    downloadButton.addEventListener("click", downloadCurrentApp);
+  }
 }
 
 
