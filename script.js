@@ -407,6 +407,12 @@ swords: { url: "PC/sword.html", text: "sw0rds f1ghting " },
 "terr": { url: "PC/terr.html", text: "yes" },
 "happyw": { url: "PC/happyw.html", text: "be happy on wheels" },
 "shapesb": { url: "PC/shapesandb.html", text: "work to that beat boi" },
+"tobed": { url: "PC/tobed.html", text: "go to bed and dont get murked" },
+
+
+
+
+
 
     // Arcade buttons
     yokedsqrt: { url: "ARC/yokedsqrt.html", text: "get strong and healthy" },
