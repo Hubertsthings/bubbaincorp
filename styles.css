@@ -255,41 +255,10 @@ body{
     margin: -12px 0 10px;
 }
 
-.pc-lesson-search-toggle {
-    display: grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    border: 1px solid #777;
-    border-radius: 6px;
-    background: #d5d5d5;
-    color: #161616;
-    cursor: pointer;
-}
-
-.pc-lesson-search-toggle:hover,
-.pc-lesson-search-close:hover {
-    background: #c2c2c2;
-}
-
-.pc-lesson-search-toggle svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-width: 2;
-}
-
 .pc-lesson-search-panel {
     display: flex;
     align-items: center;
-    gap: 6px;
     width: min(320px, calc(100vw - 32px));
-}
-
-.pc-lesson-search-panel[hidden] {
-    display: none;
 }
 
 .pc-lesson-search-panel input {
@@ -301,18 +270,6 @@ body{
     border: 2px solid #777;
     border-radius: 6px;
     font: inherit;
-}
-
-.pc-lesson-search-close {
-    width: 32px;
-    height: 32px;
-    border: 1px solid #777;
-    border-radius: 6px;
-    background: #d5d5d5;
-    color: #161616;
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
 }
 
 .pc-lesson-search-status {

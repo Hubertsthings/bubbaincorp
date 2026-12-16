@@ -327,20 +327,7 @@ function openLog() {
 <h1 align="center">PC LESSONS™</h1>
 
 <div class="pc-lesson-search">
-  <button
-    type="button"
-    class="pc-lesson-search-toggle"
-    id="pcLessonSearchToggle"
-    aria-label="Search all lessons"
-    aria-expanded="false"
-    aria-controls="pcLessonSearchPanel"
-  >
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <circle cx="10.8" cy="10.8" r="6.8"></circle>
-      <path d="m16 16 5 5"></path>
-    </svg>
-  </button>
-  <div class="pc-lesson-search-panel" id="pcLessonSearchPanel" role="search" hidden>
+  <div class="pc-lesson-search-panel" role="search">
     <label class="visually-hidden" for="pcLessonSearchInput">Search all lessons</label>
     <input
       type="search"
@@ -348,7 +335,6 @@ function openLog() {
       placeholder="Search all lessons..."
       autocomplete="off"
     >
-    <button type="button" class="pc-lesson-search-close" id="pcLessonSearchClose" aria-label="Close lesson search">×</button>
   </div>
   <p class="pc-lesson-search-status" id="pcLessonSearchStatus" aria-live="polite"></p>
 </div>
@@ -849,10 +835,7 @@ function openLog() {
 <script>
 (() => {
   document.addEventListener("DOMContentLoaded", () => {
-    const toggle = document.getElementById("pcLessonSearchToggle");
-    const panel = document.getElementById("pcLessonSearchPanel");
     const input = document.getElementById("pcLessonSearchInput");
-    const close = document.getElementById("pcLessonSearchClose");
     const status = document.getElementById("pcLessonSearchStatus");
     const lessons = Array.from(document.querySelectorAll(".lesson-list a.mathbutton"));
 
@@ -874,24 +857,12 @@ function openLog() {
           : "";
     }
 
-    function closeSearch() {
-      panel.hidden = true;
-      toggle.setAttribute("aria-expanded", "false");
-      input.value = "";
-      updateSearch();
-      toggle.focus();
-    }
-
-    toggle.addEventListener("click", () => {
-      panel.hidden = false;
-      toggle.setAttribute("aria-expanded", "true");
-      input.focus();
-    });
-
     input.addEventListener("input", updateSearch);
-    close.addEventListener("click", closeSearch);
     input.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeSearch();
+      if (event.key === "Escape") {
+        input.value = "";
+        updateSearch();
+      }
     });
   });
 })();
